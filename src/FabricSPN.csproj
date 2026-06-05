@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FabricSPN</RootNamespace>
+    <!-- IIS deployment: InProcess hosting for best performance -->
+    <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Azure.Identity: unified token acquisition for service principals,
+      managed identities, env-var creds, and dev-time Visual Studio / Azure CLI logins.
+      We use DefaultAzureCredential so the same code works locally (CLI / VS) and
+      in Azure (Managed Identity), while still honoring an explicit client secret
+      via env vars (AZURE_CLIENT_ID / AZURE_TENANT_ID / AZURE_CLIENT_SECRET).
+      Docs: https://learn.microsoft.com/dotnet/api/overview/azure/identity-readme
+    -->
+    <PackageReference Include="Azure.Identity" Version="1.13.1" />
+
+    <!--
+      Bot Framework SDK — exposes /api/messages so an Azure Bot Service / Teams
+      channel can deliver activities to this API. The bot has NO user sign-in:
+      every message is forwarded to the Foundry agent using the app's SPN.
+      Docs: https://learn.microsoft.com/azure/bot-service/bot-builder-basics
+    -->
+    <PackageReference Include="Microsoft.Bot.Builder.Integration.AspNet.Core" Version="4.23.1" />
+
+    <!-- Swagger / OpenAPI for dev/testing -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+  </ItemGroup>
+
+</Project>

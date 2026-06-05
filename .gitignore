@@ -1,0 +1,25 @@
+# Build output
+bin/
+obj/
+out/
+publish/
+
+# Secrets — never commit
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Local.json
+.env
+*.user
+*.suo
+
+# Packaged Teams app — contains real bot IDs
+teams-manifest/*.zip
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vs/
+.idea/
+*.swp
